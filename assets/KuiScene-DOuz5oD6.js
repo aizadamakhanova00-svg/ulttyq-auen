@@ -1,0 +1,24 @@
+import{r,j as e,k as v,c as S}from"./index-1spmQxEu.js";import{C as A,u as y,A as C,V as R,h as k,i as z,v as _,c as E,e as O,O as F,d as B,m as I,M as L,H as G}from"./Dombyra-ByfzUcZy.js";import{O as H,S as T,B as D}from"./Effects-BVjtcPiL.js";class V extends z{constructor(){super({uniforms:{time:{value:0},fade:{value:1}},vertexShader:`
+      uniform float time;
+      attribute float size;
+      varying vec3 vColor;
+      void main() {
+        vColor = color;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 0.5);
+        gl_PointSize = size * (30.0 / -mvPosition.z) * (3.0 + sin(time + 100.0));
+        gl_Position = projectionMatrix * mvPosition;
+      }`,fragmentShader:`
+      uniform sampler2D pointTexture;
+      uniform float fade;
+      varying vec3 vColor;
+      void main() {
+        float opacity = 1.0;
+        if (fade == 1.0) {
+          float d = distance(gl_PointCoord, vec2(0.5, 0.5));
+          opacity = 1.0 / (1.0 + exp(16.0 * (d - 0.25)));
+        }
+        gl_FragColor = vec4(vColor, opacity);
+
+        #include <tonemapping_fragment>
+	      #include <${_>=154?"colorspace_fragment":"encodings_fragment"}>
+      }`})}}const W=t=>new R().setFromSpherical(new k(t,Math.acos(1-Math.random()*2),Math.random()*2*Math.PI)),$=r.forwardRef(({radius:t=100,depth:s=50,count:a=5e3,saturation:o=0,factor:c=4,fade:m=!1,speed:d=1},h)=>{const u=r.useRef(),[g,n,x]=r.useMemo(()=>{const i=[],f=[],j=Array.from({length:a},()=>(.5+.5*Math.random())*c),p=new A;let M=t+s;const w=s/a;for(let b=0;b<a;b++)M-=w*Math.random(),i.push(...W(M).toArray()),p.setHSL(b/a,o,.9),f.push(p.r,p.g,p.b);return[new Float32Array(i),new Float32Array(f),new Float32Array(j)]},[a,s,c,t,o]);y(i=>u.current&&(u.current.uniforms.time.value=i.clock.elapsedTime*d));const[l]=r.useState(()=>new V);return r.createElement("points",{ref:h},r.createElement("bufferGeometry",null,r.createElement("bufferAttribute",{attach:"attributes-position",args:[g,3]}),r.createElement("bufferAttribute",{attach:"attributes-color",args:[n,3]}),r.createElement("bufferAttribute",{attach:"attributes-size",args:[x,1]})),r.createElement("primitive",{ref:u,object:l,attach:"material",blending:C,"uniforms-fade-value":m,depthWrite:!1,transparent:!0,vertexColors:!0}))}),P=5.2;function K({index:t,active:s,onSelect:a}){const o=v[t],c=r.useRef(null),[m,d]=r.useState(!1),h=r.useMemo(()=>I(o.color),[o.color]),u=t/v.length*Math.PI*2;y(({clock:n},x)=>{const l=c.current;if(!l)return;const i=n.elapsedTime,f=u+i*.12;l.position.set(Math.cos(f)*P,3.2+Math.sin(i*1.1+t)*.35+t%2*1.2,Math.sin(f)*P);const j=s?1.5:m?1.2:1;l.scale.setScalar(L.damp(l.scale.x,j,6,x))});const g=n=>{n.delta>8||(n.stopPropagation(),S(!0),a(o.id))};return e.jsx("group",{ref:c,children:e.jsxs(D,{children:[e.jsxs("mesh",{onClick:g,onPointerOver:n=>{n.stopPropagation(),d(!0),document.body.style.cursor="pointer"},onPointerOut:()=>{d(!1),document.body.style.cursor=""},children:[e.jsx("circleGeometry",{args:[.95,32]}),e.jsx("meshBasicMaterial",{map:h,transparent:!0,blending:C,depthWrite:!1,toneMapped:!1})]}),e.jsxs("mesh",{children:[e.jsx("torusGeometry",{args:[.62,.035,8,48]}),e.jsx("meshBasicMaterial",{color:s?"#ffffff":o.color,toneMapped:!1})]}),e.jsx(G,{position:[0,-1.05,0],center:!0,distanceFactor:11,zIndexRange:[10,0],children:e.jsx("button",{type:"button",className:`portal-label ${s||m?"is-hover":""}`,style:{"--c":o.color},onClick:()=>{S(!0),a(o.id)},children:e.jsx("span",{children:o.short})})})]})})}function N(){const t=r.useRef(null);return y((s,a)=>{t.current&&(t.current.rotation.y+=a*.35)}),e.jsx("group",{ref:t,position:[0,.4,0],children:e.jsx("group",{scale:.95,"rotation-z":-.08,children:e.jsx(B,{selected:null,onSelect:()=>{},showLabels:!1})})})}function J({active:t,onSelect:s}){return e.jsxs(E,{dpr:[1,1.75],camera:{position:[0,4.6,13],fov:45},gl:{antialias:!0},children:[e.jsx("color",{attach:"background",args:["#070f28"]}),e.jsx("fog",{attach:"fog",args:["#070f28",16,40]}),e.jsxs(r.Suspense,{fallback:null,children:[e.jsx("ambientLight",{intensity:.5}),e.jsx("hemisphereLight",{args:["#9fd8f0","#1a2d63",.8]}),e.jsx("spotLight",{position:[3,9,9],angle:.5,penumbra:.8,intensity:90,decay:1.6,color:"#ffe2b0"}),e.jsx("pointLight",{position:[-4,3,-3],intensity:25,distance:14,color:"#a58cff"}),e.jsx($,{radius:60,depth:30,count:2500,factor:3,saturation:0,fade:!0,speed:.6}),e.jsxs("mesh",{"rotation-x":-Math.PI/2,"position-y":-.02,children:[e.jsx("circleGeometry",{args:[30,48]}),e.jsx("meshStandardMaterial",{color:"#0d1a3d",roughness:1})]}),e.jsx(H,{radius:4.4}),e.jsx(N,{}),e.jsx(T,{origin:[0,2.2,0]}),e.jsx(O,{count:50,scale:[12,7,12],position:[0,3.5,0],size:2.6,speed:.3,color:"#ffe39a"}),v.map((a,o)=>e.jsx(K,{index:o,active:t===a.id,onSelect:s},a.id))]}),e.jsx(F,{enablePan:!1,enableZoom:!1,target:[0,3,0],maxPolarAngle:Math.PI*.5,minPolarAngle:Math.PI*.25,autoRotate:!0,autoRotateSpeed:.25})]})}export{J as default};
